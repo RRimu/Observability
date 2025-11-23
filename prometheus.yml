@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s   # fast so you can see changes quickly
+
+scrape_configs: # Define what to scrape
+  - job_name: "node" # Monitor the node exporter
+    static_configs: # Define static targets
+      - targets: ["node-exporter:9100"] # Target is the node exporter service
+
+  - job_name: "sample-app" # Monitor the sample Flask app
+    static_configs:
+      - targets: ["sample-app:5000"] # Target is the sample app service
